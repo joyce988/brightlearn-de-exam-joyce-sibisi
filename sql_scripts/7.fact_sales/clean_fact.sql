@@ -1,7 +1,11 @@
+create or alter  procedure [dbo].[sp_create_clean_fact_sales] as
+
+begin
+
 if object_id ('[stg_brightlearn_store].[dbo].[clean_fact_sales]') is not null
     drop table [stg_brightlearn_store].[dbo].[clean_fact_sales];
 
-    go
+   
 
 
     CREATE TABLE [stg_brightlearn_store].[dbo].[clean_fact_sales](
@@ -20,12 +24,30 @@ if object_id ('[stg_brightlearn_store].[dbo].[clean_fact_sales]') is not null
 	[line_amount] [varchar](50) NULL,
 	[stock_on_hand] [varchar](50) NULL,
 	[reorder_threshold] [varchar](50) NULL,
+	 constraint fk_storeID
+            foreign key (storeID)
+            references [stg_brightlearn_store].[dbo].[clean_store] (storeID) ,
+ constraint fk_productID
+            foreign key (productID)
+            references [stg_brightlearn_store].[dbo].[clean_product] (productID) ,
+ constraint fk_customerID
+            foreign key (customerID)
+            references [stg_brightlearn_store].[dbo].[clean_customers] (customerID) ,
+ constraint fk_supplierID
+            foreign key (supplierID)
+            references [stg_brightlearn_store].[dbo].[clean_supplier]  (supplierID) ,
+ constraint fk_paymentID
+            foreign key (paymentID)
+            references [stg_brightlearn_store].[dbo].[clean_payment](paymentID) ,
+ constraint fk_dateID
+            foreign key (dateID)
+            references [stg_brightlearn_store].[dbo].[clean_date] (dateID),
 	 [load_date] DATETIME DEFAULT GETDATE()
     );
 
    
 
-    INSERT INTO [stg_brightlearn_store].[dbo].[clean_fact_sales](
+    INSERT INTO   [stg_brightlearn_store].[dbo].[clean_fact_sales](
     storeID,
 	productID,
 	customerID,
@@ -41,24 +63,25 @@ if object_id ('[stg_brightlearn_store].[dbo].[clean_fact_sales]') is not null
 	stock_on_hand,
 	reorder_threshold  )
 SELECT  
-    storeID,
-	productID,
-	customerID,
-	supplierID,
-	paymentID,
-	dateID,
-	cast (transaction_amount as decimal (18,0)) as transaction_amount ,
-	cast (transaction_discount as decimal (18,0)) as transaction_discount ,
-	cast ( unit_price as decimal (18,0)) as unit_price ,
-	cast (cost_price as decimal (18,0)) as cost_price ,
-	cast (qty as INT) as qty,
-	cast (line_amount as decimal (18,0)) as line_amount ,
-	cast (stock_on_hand as INT) as stock_on_hand,
-	cast (reorder_threshold as INT) as reorder_threshold
+    stg.storeID,
+	stg.productID,
+	stg.customerID,
+	stg.supplierID,
+	stg.paymentID,
+	stg.dateID,
+	cast (stg.transaction_amount as decimal (18,0)) as transaction_amount ,
+	cast (stg.transaction_discount as decimal (18,0)) as transaction_discount ,
+	cast ( stg.unit_price as decimal (18,0)) as unit_price ,
+	cast (stg.cost_price as decimal (18,0)) as cost_price ,
+	cast (stg.qty as INT) as qty,
+	cast (stg.line_amount as decimal (18,0)) as line_amount ,
+	cast (stg.stock_on_hand as INT) as stock_on_hand,
+	cast (stg.reorder_threshold as INT) as reorder_threshold
 
     
-FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]
+FROM [stg_brightlearn_store].[dbo].[stg_fact_sales] stg
 
 --view data in table
 select * 
-from [stg_brightlearn_store].[dbo].[clean_fact_sales]
+from  [stg_brightlearn_store].[dbo].[clean_fact_sales]
+    end;

@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{0CAB06C1-3A19-4997-826D-084D99B02B9E}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{C4F7486E-B042-47A1-AF8E-29373952ACB4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -669,29 +669,29 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="160,41.6"
-          Id="Package\load_stg_supplier"
-          TopLeft="75.4999961753688,214.366665214234" />
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\load_clean_supplier"
-          TopLeft="427.166645266944,389.09999754111" />
+          Size="180,41.6"
+          Id="Package\create_clean_supplier"
+          TopLeft="412.166651003891,157.566666443679" />
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\create_stg_supplier"
           TopLeft="44.6666678049498,52.5000000904004" />
         <NodeLayout
-          Size="177.6,41.6"
-          Id="Package\truncate_stg_supplier"
-          TopLeft="59.6666686245136,126.699999783039" />
+          Size="171.2,41.6"
+          Id="Package\load_clean_supplier"
+          TopLeft="427.166645266944,389.09999754111" />
         <NodeLayout
-          Size="180,41.6"
-          Id="Package\create_clean_supplier"
-          TopLeft="412.166651003891,157.566666443679" />
+          Size="160,41.6"
+          Id="Package\load_stg_supplier"
+          TopLeft="75.4999961753688,214.366665214234" />
         <NodeLayout
           Size="188.8,41.6"
           Id="Package\truncate_clean_supplier"
           TopLeft="417.166652369831,267.299999222557" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\truncate_stg_supplier"
+          TopLeft="59.6666686245136,126.699999783039" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="129.06666780495,94.1000000904004">
@@ -842,56 +842,6 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\load_stg_supplier">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="120.8,41.6"
-          Id="Package\load_stg_supplier\raw_data"
-          TopLeft="5.50000000000001,5.5" />
-        <NodeLayout
-          Size="134.4,41.6"
-          Id="Package\load_stg_supplier\stg_supplier"
-          TopLeft="226.33332290666,79.6999996926387" />
-        <EdgeLayout
-          Id="Package\load_stg_supplier.Paths[OLE DB Source Output]"
-          TopLeft="65.9,47.1">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="227.63332290666,32.5999996926387"
-              Start="0,0"
-              End="227.63332290666,25.0999996926387">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.2999998463194" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.2999998463194"
-                    Point2="0,16.2999998463194"
-                    Point3="4,16.2999998463194" />
-                  <mssgle:LineSegment
-                    End="223.63332290666,16.2999998463194" />
-                  <mssgle:CubicBezierSegment
-                    Point1="223.63332290666,16.2999998463194"
-                    Point2="227.63332290666,16.2999998463194"
-                    Point3="227.63332290666,20.2999998463194" />
-                  <mssgle:LineSegment
-                    End="227.63332290666,25.0999996926387" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <TaskHost
     design-time-name="Package\load_clean_supplier">
     <LayoutInfo>
       <GraphLayout
@@ -942,15 +892,7 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\load_stg_supplier\raw_data">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\load_stg_supplier\stg_supplier">
+    design-time-name="Package\load_clean_supplier\clean_supplier">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -970,8 +912,66 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\load_stg_supplier">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="134.4,41.6"
+          Id="Package\load_stg_supplier\stg_supplier"
+          TopLeft="226.33332290666,79.6999996926387" />
+        <NodeLayout
+          Size="120.8,41.6"
+          Id="Package\load_stg_supplier\raw_data"
+          TopLeft="5.50000000000001,5.5" />
+        <EdgeLayout
+          Id="Package\load_stg_supplier.Paths[OLE DB Source Output]"
+          TopLeft="65.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="227.63332290666,32.5999996926387"
+              Start="0,0"
+              End="227.63332290666,25.0999996926387">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.2999998463194" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.2999998463194"
+                    Point2="0,16.2999998463194"
+                    Point3="4,16.2999998463194" />
+                  <mssgle:LineSegment
+                    End="223.63332290666,16.2999998463194" />
+                  <mssgle:CubicBezierSegment
+                    Point1="223.63332290666,16.2999998463194"
+                    Point2="227.63332290666,16.2999998463194"
+                    Point3="227.63332290666,20.2999998463194" />
+                  <mssgle:LineSegment
+                    End="227.63332290666,25.0999996926387" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\load_clean_supplier\clean_supplier">
+    design-time-name="Package\load_stg_supplier\raw_data">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load_stg_supplier\stg_supplier">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

@@ -1,7 +1,11 @@
-if object_id ('[dwh_brightlearn_store].[dbo].[dwh_fact_sales]') is not null
-    drop table [dwh_brightlearn_store].[dbo].[dwh_fact_sales];
+create or alter  procedure [dbo].[sp_dwh_fact_sales] as
 
-    go
+begin
+
+ if object_id ('[dwh_brightlearn_store].[dbo].[dwh_fact_sales]') is not null
+    
+
+   
 
 
     CREATE TABLE [dwh_brightlearn_store].[dbo].[dwh_fact_sales](
@@ -41,7 +45,7 @@ if object_id ('[dwh_brightlearn_store].[dbo].[dwh_fact_sales]') is not null
     [load_date] DATETIME DEFAULT GETDATE()
     );
 
-    go  
+ 
 
    
 
@@ -60,58 +64,29 @@ if object_id ('[dwh_brightlearn_store].[dbo].[dwh_fact_sales]') is not null
 	line_amount,
 	stock_on_hand,
 	reorder_threshold  )
-SELECT DISTINCT
-    sto.storeID ,
-	pro.productID,
-	cust.customerID,
-	sup.supplierID,
-	pay.paymentID,
-	d.dateID,
-	cle.transaction_amount,
-	cle.transaction_discount,
-	cle.unit_price,
-	cle.cost_price,
-	cle.qty,
-	cle.line_amount,
-	cle.stock_on_hand,
-	cle.reorder_threshold
+SELECT  
+    cle.storeID,
+	cle.productID,
+	cle.customerID,
+	cle.supplierID,
+	cle.paymentID,
+	cle.dateID,
+	cast (cle.transaction_amount as decimal (18,0)) as transaction_amount ,
+	cast (cle.transaction_discount as decimal (18,0)) as transaction_discount ,
+	cast (cle.unit_price as decimal (18,0)) as unit_price ,
+	cast (cle.cost_price as decimal (18,0)) as cost_price ,
+	cast (cle.qty as INT) as qty,
+	cast (cle.line_amount as decimal (18,0)) as line_amount ,
+	cast (cle.stock_on_hand as INT) as stock_on_hand,
+	cast (cle.reorder_threshold as INT) as reorder_threshold
+
     
 FROM [stg_brightlearn_store].[dbo].[clean_fact_sales] cle
 
-inner join [dwh_brightlearn_store].[dbo].[dwh_store] sto
-on sto.cashier_name = r.cashier_name
-and sto.store_name = r.store_name
-and	sto.store_city = r.store_city
-and	sto.store_province = r.store_province
-and	sto.store_region = r.store_region
-and	sto.store_manager = r.store_manager
 
-inner join [dwh_brightlearn_store].[dbo].[dwh_product] pro
-on pro.product_name = r.product_name
-and pro.category = r.category 
-and	 pro.sub_category = r.sub_category  
-and	pro..sku = r.sku 
-
-
-inner join [dwh_brightlearn_store].[dbo].[dwh_customers] cust
-on cust.customer_first_name = r.customer_first_name  
-and cust.customer_last_name = r.customer_last_name   
-and	cust.customer_email = r.customer_email  
-and	cust.customer_city = r.customer_city   
-and	cust.customer_province = r.customer_province  
-and cust.customer_loyalty_tier = r.customer_loyalty_tier
-and cust.customer_since = r,customer_since
-
-
-inner join [dwh_brightlearn_store].[dbo].[dwh_supplier] sup
-on sup.supplier= r.supplier  
-
-inner join [dwh_brightlearn_store].[dbo].[dwh_payment] pay
-on pay.payment_method = r.payment_method 
-
-inner join [dwh_brightlearn_store].[dbo].[dwh_date] d
-on d.transaction_date =r.transaction_date;
 
 
     --view data in table
     select * from [dwh_brightlearn_store].[dbo].[dwh_fact_sales]
+
+    end;

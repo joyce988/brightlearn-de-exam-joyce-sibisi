@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{E1EC12E3-3636-4B51-BCE6-2FD35CB1326C}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{85DB668F-8747-4A42-8282-3242158A9FE4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -930,13 +930,13 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="120.8,41.6"
-          Id="Package\load_stg_payment\raw_data"
-          TopLeft="5.50000000000001,5.5" />
-        <NodeLayout
           Size="137.6,41.6"
           Id="Package\load_stg_payment\stg_payment"
           TopLeft="247.16665510171,80.5666663532787" />
+        <NodeLayout
+          Size="120.8,41.6"
+          Id="Package\load_stg_payment\raw_data"
+          TopLeft="5.50000000000001,5.5" />
         <EdgeLayout
           Id="Package\load_stg_payment.Paths[OLE DB Source Output]"
           TopLeft="65.9,47.1">
@@ -975,6 +975,14 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
+    design-time-name="Package\load_stg_payment\raw_data">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\load_stg_payment\stg_payment">
     <Properties>
       <Property>
@@ -984,14 +992,6 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\load_stg_payment\raw_data">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

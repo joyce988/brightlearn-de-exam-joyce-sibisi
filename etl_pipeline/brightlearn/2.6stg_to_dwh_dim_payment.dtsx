@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package5"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{208E6A43-029C-4A86-9EBF-B1D34BC357FF}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{C7402D87-238C-4302-99FB-E90E269893E3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -56,7 +56,9 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  payment_method
+    
+FROM [stg_brightlearn_store].[dbo].[clean_payment]</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -73,7 +75,7 @@
                   dataType="System.Int32"
                   description="Specifies the mode used to access the database."
                   name="AccessMode"
-                  typeConverter="AccessMode">0</property>
+                  typeConverter="AccessMode">2</property>
                 <property
                   dataType="System.String"
                   description="The mappings between the parameters in the SQL command and variables."
@@ -93,15 +95,6 @@
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[paymentID]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].ExternalColumns[paymentID]"
-                      lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[paymentID]"
-                      name="paymentID"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
                       refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[payment_method]"
                       codePage="1252"
                       dataType="str"
@@ -112,32 +105,15 @@
                       lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[payment_method]"
                       name="payment_method"
                       truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[load_date]"
-                      dataType="dbTimeStamp"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].ExternalColumns[load_date]"
-                      lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[load_date]"
-                      name="load_date"
-                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].ExternalColumns[paymentID]"
-                      dataType="i4"
-                      name="paymentID" />
                     <externalMetadataColumn
                       refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].ExternalColumns[payment_method]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="payment_method" />
-                    <externalMetadataColumn
-                      refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].ExternalColumns[load_date]"
-                      dataType="dbTimeStamp"
-                      name="load_date" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -146,22 +122,12 @@
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[paymentID]"
-                      dataType="i4"
-                      lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[paymentID]"
-                      name="paymentID" />
-                    <outputColumn
                       refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[payment_method]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[payment_method]"
                       name="payment_method" />
-                    <outputColumn
-                      refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[load_date]"
-                      dataType="dbTimeStamp"
-                      lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[load_date]"
-                      name="load_date" />
                     <outputColumn
                       refId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -252,12 +218,6 @@
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\clean_payment_to_dwh_payment\dwh_payment.Inputs[OLE DB Destination Input].Columns[paymentID]"
-                      cachedDataType="i4"
-                      cachedName="paymentID"
-                      externalMetadataColumnId="Package\clean_payment_to_dwh_payment\dwh_payment.Inputs[OLE DB Destination Input].ExternalColumns[paymentID]"
-                      lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[paymentID]" />
-                    <inputColumn
                       refId="Package\clean_payment_to_dwh_payment\dwh_payment.Inputs[OLE DB Destination Input].Columns[payment_method]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -265,12 +225,6 @@
                       cachedName="payment_method"
                       externalMetadataColumnId="Package\clean_payment_to_dwh_payment\dwh_payment.Inputs[OLE DB Destination Input].ExternalColumns[payment_method]"
                       lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[payment_method]" />
-                    <inputColumn
-                      refId="Package\clean_payment_to_dwh_payment\dwh_payment.Inputs[OLE DB Destination Input].Columns[load_date]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="load_date"
-                      externalMetadataColumnId="Package\clean_payment_to_dwh_payment\dwh_payment.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
-                      lineageId="Package\clean_payment_to_dwh_payment\clean_payment.Outputs[OLE DB Source Output].Columns[load_date]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -424,33 +378,33 @@
         <NodeLayout
           Size="143.2,41.6"
           Id="Package\clean_payment_to_dwh_payment\dwh_payment"
-          TopLeft="260.49998934567,151.299999403358" />
+          TopLeft="234.666654145553,152.833332308796" />
         <EdgeLayout
           Id="Package\clean_payment_to_dwh_payment.Paths[OLE DB Source Output]"
           TopLeft="79.9,47.1">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="252.19998934567,104.199999403358"
+              EndConnector="226.366654145553,105.733332308796"
               Start="0,0"
-              End="252.19998934567,96.6999994033575">
+              End="226.366654145553,98.2333323087958">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,48.0999997016788" />
+                    End="0,48.8666661543979" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,48.0999997016788"
-                    Point2="0,52.0999997016788"
-                    Point3="4,52.0999997016788" />
+                    Point1="0,48.8666661543979"
+                    Point2="0,52.8666661543979"
+                    Point3="4,52.8666661543979" />
                   <mssgle:LineSegment
-                    End="248.19998934567,52.0999997016788" />
+                    End="222.366654145553,52.8666661543979" />
                   <mssgle:CubicBezierSegment
-                    Point1="248.19998934567,52.0999997016788"
-                    Point2="252.19998934567,52.0999997016788"
-                    Point3="252.19998934567,56.0999997016788" />
+                    Point1="222.366654145553,52.8666661543979"
+                    Point2="226.366654145553,52.8666661543979"
+                    Point3="226.366654145553,56.8666661543979" />
                   <mssgle:LineSegment
-                    End="252.19998934567,96.6999994033575" />
+                    End="226.366654145553,98.2333323087958" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

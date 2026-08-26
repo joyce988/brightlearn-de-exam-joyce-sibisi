@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{FF35423D-6E76-4575-9A53-BCFB36494942}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{B7C55777-5801-467D-846B-E15D0487586B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -56,7 +56,9 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+   TRY_convert (DATE,transaction_date, 103) as transaction_date
+FROM [stg_brightlearn_store].[dbo].[clean_date]</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -73,7 +75,7 @@
                   dataType="System.Int32"
                   description="Specifies the mode used to access the database."
                   name="AccessMode"
-                  typeConverter="AccessMode">0</property>
+                  typeConverter="AccessMode">2</property>
                 <property
                   dataType="System.String"
                   description="The mappings between the parameters in the SQL command and variables."
@@ -93,15 +95,6 @@
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[dateID]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].ExternalColumns[dateID]"
-                      lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[dateID]"
-                      name="dateID"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
                       refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[transaction_date]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
@@ -111,31 +104,14 @@
                       lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[transaction_date]"
                       name="transaction_date"
                       truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[load_date]"
-                      dataType="dbTimeStamp"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].ExternalColumns[load_date]"
-                      lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[load_date]"
-                      name="load_date"
-                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].ExternalColumns[dateID]"
-                      dataType="i4"
-                      name="dateID" />
                     <externalMetadataColumn
                       refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].ExternalColumns[transaction_date]"
                       dataType="wstr"
                       length="10"
                       name="transaction_date" />
-                    <externalMetadataColumn
-                      refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].ExternalColumns[load_date]"
-                      dataType="dbTimeStamp"
-                      name="load_date" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -144,21 +120,11 @@
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[dateID]"
-                      dataType="i4"
-                      lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[dateID]"
-                      name="dateID" />
-                    <outputColumn
                       refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[transaction_date]"
                       dataType="wstr"
                       length="10"
                       lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[transaction_date]"
                       name="transaction_date" />
-                    <outputColumn
-                      refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[load_date]"
-                      dataType="dbTimeStamp"
-                      lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[load_date]"
-                      name="load_date" />
                     <outputColumn
                       refId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -249,24 +215,12 @@
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\clean_date_to_dwh_date\dwh_date.Inputs[OLE DB Destination Input].Columns[dateID]"
-                      cachedDataType="i4"
-                      cachedName="dateID"
-                      externalMetadataColumnId="Package\clean_date_to_dwh_date\dwh_date.Inputs[OLE DB Destination Input].ExternalColumns[dateID]"
-                      lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[dateID]" />
-                    <inputColumn
                       refId="Package\clean_date_to_dwh_date\dwh_date.Inputs[OLE DB Destination Input].Columns[transaction_date]"
                       cachedDataType="wstr"
                       cachedLength="10"
                       cachedName="transaction_date"
                       externalMetadataColumnId="Package\clean_date_to_dwh_date\dwh_date.Inputs[OLE DB Destination Input].ExternalColumns[transaction_date]"
                       lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[transaction_date]" />
-                    <inputColumn
-                      refId="Package\clean_date_to_dwh_date\dwh_date.Inputs[OLE DB Destination Input].Columns[load_date]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="load_date"
-                      externalMetadataColumnId="Package\clean_date_to_dwh_date\dwh_date.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
-                      lineageId="Package\clean_date_to_dwh_date\clean_date.Outputs[OLE DB Source Output].Columns[load_date]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -419,33 +373,33 @@
         <NodeLayout
           Size="123.2,41.6"
           Id="Package\clean_date_to_dwh_date\dwh_date"
-          TopLeft="313.833318125871,162.033332453436" />
+          TopLeft="162.999993033707,123.033332724637" />
         <EdgeLayout
           Id="Package\clean_date_to_dwh_date.Paths[OLE DB Source Output]"
           TopLeft="70.3,47.1">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="305.133318125871,114.933332453436"
+              EndConnector="154.299993033707,75.9333327246374"
               Start="0,0"
-              End="305.133318125871,107.433332453436">
+              End="154.299993033707,68.4333327246374">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,53.4666662267182" />
+                    End="0,33.9666663623187" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,53.4666662267182"
-                    Point2="0,57.4666662267182"
-                    Point3="4,57.4666662267182" />
+                    Point1="0,33.9666663623187"
+                    Point2="0,37.9666663623187"
+                    Point3="4,37.9666663623187" />
                   <mssgle:LineSegment
-                    End="301.133318125871,57.4666662267182" />
+                    End="150.299993033707,37.9666663623187" />
                   <mssgle:CubicBezierSegment
-                    Point1="301.133318125871,57.4666662267182"
-                    Point2="305.133318125871,57.4666662267182"
-                    Point3="305.133318125871,61.4666662267182" />
+                    Point1="150.299993033707,37.9666663623187"
+                    Point2="154.299993033707,37.9666663623187"
+                    Point3="154.299993033707,41.9666663623187" />
                   <mssgle:LineSegment
-                    End="305.133318125871,107.433332453436" />
+                    End="154.299993033707,68.4333327246374" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

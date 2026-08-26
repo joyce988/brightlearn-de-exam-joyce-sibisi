@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package4"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{38CEB222-BC7B-46F1-8543-0E4A2C44DB6B}">
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{794B2E57-CA02-444E-A52C-B2EF1919560F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -56,7 +56,9 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT supplier 
+    
+FROM [stg_brightlearn_store].[dbo].[clean_supplier]</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -73,7 +75,7 @@
                   dataType="System.Int32"
                   description="Specifies the mode used to access the database."
                   name="AccessMode"
-                  typeConverter="AccessMode">0</property>
+                  typeConverter="AccessMode">2</property>
                 <property
                   dataType="System.String"
                   description="The mappings between the parameters in the SQL command and variables."
@@ -93,15 +95,6 @@
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[supplierID]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].ExternalColumns[supplierID]"
-                      lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[supplierID]"
-                      name="supplierID"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
                       refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[supplier]"
                       codePage="1252"
                       dataType="str"
@@ -112,32 +105,15 @@
                       lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[supplier]"
                       name="supplier"
                       truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[load_date]"
-                      dataType="dbTimeStamp"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].ExternalColumns[load_date]"
-                      lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[load_date]"
-                      name="load_date"
-                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].ExternalColumns[supplierID]"
-                      dataType="i4"
-                      name="supplierID" />
                     <externalMetadataColumn
                       refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].ExternalColumns[supplier]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="supplier" />
-                    <externalMetadataColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].ExternalColumns[load_date]"
-                      dataType="dbTimeStamp"
-                      name="load_date" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -146,22 +122,12 @@
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[supplierID]"
-                      dataType="i4"
-                      lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[supplierID]"
-                      name="supplierID" />
-                    <outputColumn
                       refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[supplier]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[supplier]"
                       name="supplier" />
-                    <outputColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[load_date]"
-                      dataType="dbTimeStamp"
-                      lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[load_date]"
-                      name="load_date" />
                     <outputColumn
                       refId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -252,12 +218,6 @@
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\dwh_supplier.Inputs[OLE DB Destination Input].Columns[supplierID]"
-                      cachedDataType="i4"
-                      cachedName="supplierID"
-                      externalMetadataColumnId="Package\clean_supplier_to_dwh_supplier\dwh_supplier.Inputs[OLE DB Destination Input].ExternalColumns[supplierID]"
-                      lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[supplierID]" />
-                    <inputColumn
                       refId="Package\clean_supplier_to_dwh_supplier\dwh_supplier.Inputs[OLE DB Destination Input].Columns[supplier]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -265,12 +225,6 @@
                       cachedName="supplier"
                       externalMetadataColumnId="Package\clean_supplier_to_dwh_supplier\dwh_supplier.Inputs[OLE DB Destination Input].ExternalColumns[supplier]"
                       lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[supplier]" />
-                    <inputColumn
-                      refId="Package\clean_supplier_to_dwh_supplier\dwh_supplier.Inputs[OLE DB Destination Input].Columns[load_date]"
-                      cachedDataType="dbTimeStamp"
-                      cachedName="load_date"
-                      externalMetadataColumnId="Package\clean_supplier_to_dwh_supplier\dwh_supplier.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
-                      lineageId="Package\clean_supplier_to_dwh_supplier\clean_supplier.Outputs[OLE DB Source Output].Columns[load_date]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -424,33 +378,33 @@
         <NodeLayout
           Size="140,41.6"
           Id="Package\clean_supplier_to_dwh_supplier\dwh_supplier"
-          TopLeft="302.999987023573,161.699999331037" />
+          TopLeft="221.33332154072,109.499999276797" />
         <EdgeLayout
           Id="Package\clean_supplier_to_dwh_supplier.Paths[OLE DB Source Output]"
           TopLeft="78.3,47.1">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="294.699987023573,114.599999331037"
+              EndConnector="213.03332154072,62.399999276797"
               Start="0,0"
-              End="294.699987023573,107.099999331037">
+              End="213.03332154072,54.899999276797">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,53.2999996655186" />
+                    End="0,27.1999996383985" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,53.2999996655186"
-                    Point2="0,57.2999996655186"
-                    Point3="4,57.2999996655186" />
+                    Point1="0,27.1999996383985"
+                    Point2="0,31.1999996383985"
+                    Point3="4,31.1999996383985" />
                   <mssgle:LineSegment
-                    End="290.699987023573,57.2999996655186" />
+                    End="209.03332154072,31.1999996383985" />
                   <mssgle:CubicBezierSegment
-                    Point1="290.699987023573,57.2999996655186"
-                    Point2="294.699987023573,57.2999996655186"
-                    Point3="294.699987023573,61.2999996655186" />
+                    Point1="209.03332154072,31.1999996383985"
+                    Point2="213.03332154072,31.1999996383985"
+                    Point3="213.03332154072,35.1999996383985" />
                   <mssgle:LineSegment
-                    End="294.699987023573,107.099999331037" />
+                    End="213.03332154072,54.899999276797" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

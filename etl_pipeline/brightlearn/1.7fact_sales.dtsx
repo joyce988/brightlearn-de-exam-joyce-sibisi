@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="1 7fact_sales"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{18B21B98-E889-4F04-AED8-A43A7C93282F}">
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{4D621445-5A09-4BDA-85CC-E855F50B8047}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -31,7 +31,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{EE0DECC5-AD73-4505-87B4-309AF15DA89D}"
-          SQLTask:SqlStatementSource="create or alter  procedure [dbo].[sp_create_clean_fact_sales] as&#xA;&#xA;begin&#xA;&#xA;if object_id ('[stg_brightlearn_store].[dbo].[clean_fact_sales]') is not null&#xA;    drop table [stg_brightlearn_store].[dbo].[clean_fact_sales];&#xA;&#xA;   &#xA;&#xA;&#xA;    CREATE TABLE [stg_brightlearn_store].[dbo].[clean_fact_sales](&#xA;    [salesID] INT IDENTITY(1,1) PRIMARY KEY,&#xA;&#x9;[storeID] INT ,&#xA;&#x9;[productID] INT,&#xA;&#x9;[customerID] INT,&#xA;&#x9;[supplierID] INT,&#xA;&#x9;[paymentID] INT,&#xA;&#x9;[dateID] INT,&#xA;    [transaction_amount] [varchar](50) NULL,&#xA;&#x9;[transaction_discount] [varchar](50) NULL,&#xA;&#x9;[unit_price] [varchar](50) NULL,&#xA;&#x9;[cost_price] [varchar](50) NULL,&#xA;&#x9;[qty] [varchar](50) NULL,&#xA;&#x9;[line_amount] [varchar](50) NULL,&#xA;&#x9;[stock_on_hand] [varchar](50) NULL,&#xA;&#x9;[reorder_threshold] [varchar](50) NULL,&#xA;&#x9; [load_date] DATETIME DEFAULT GETDATE()&#xA;    );&#xA;&#xA;   &#xA;&#xA;    INSERT INTO [stg_brightlearn_store].[dbo].[clean_fact_sales](&#xA;    storeID,&#xA;&#x9;productID,&#xA;&#x9;customerID,&#xA;&#x9;supplierID,&#xA;&#x9;paymentID,&#xA;&#x9;dateID,&#xA;&#x9;transaction_amount,&#xA;&#x9;transaction_discount,&#xA;&#x9;unit_price,&#xA;&#x9;cost_price,&#xA;&#x9;qty,&#xA;&#x9;line_amount,&#xA;&#x9;stock_on_hand,&#xA;&#x9;reorder_threshold  )&#xA;SELECT  &#xA;    storeID,&#xA;&#x9;productID,&#xA;&#x9;customerID,&#xA;&#x9;supplierID,&#xA;&#x9;paymentID,&#xA;&#x9;dateID,&#xA;&#x9;cast (transaction_amount as decimal (18,0)) as transaction_amount ,&#xA;&#x9;cast (transaction_discount as decimal (18,0)) as transaction_discount ,&#xA;&#x9;cast ( unit_price as decimal (18,0)) as unit_price ,&#xA;&#x9;cast (cost_price as decimal (18,0)) as cost_price ,&#xA;&#x9;cast (qty as INT) as qty,&#xA;&#x9;cast (line_amount as decimal (18,0)) as line_amount ,&#xA;&#x9;cast (stock_on_hand as INT) as stock_on_hand,&#xA;&#x9;cast (reorder_threshold as INT) as reorder_threshold&#xA;&#xA;    &#xA;FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]&#xA;&#xA;--view data in table&#xA;select * &#xA;from [stg_brightlearn_store].[dbo].[clean_fact_sales]&#xA;    end;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="create or alter  procedure [dbo].[sp_create_clean_fact_sales] as&#xA;&#xA;begin&#xA;&#xA;if object_id ('[stg_brightlearn_store].[dbo].[clean_fact_sales]') is not null&#xA;    drop table [stg_brightlearn_store].[dbo].[clean_fact_sales];&#xA;&#xA;   &#xA;&#xA;&#xA;    CREATE TABLE [stg_brightlearn_store].[dbo].[clean_fact_sales](&#xA;    [salesID] INT IDENTITY(1,1) PRIMARY KEY,&#xA;&#x9;[storeID] INT ,&#xA;&#x9;[productID] INT,&#xA;&#x9;[customerID] INT,&#xA;&#x9;[supplierID] INT,&#xA;&#x9;[paymentID] INT,&#xA;&#x9;[dateID] INT,&#xA;    [transaction_amount] [varchar](50) NULL,&#xA;&#x9;[transaction_discount] [varchar](50) NULL,&#xA;&#x9;[unit_price] [varchar](50) NULL,&#xA;&#x9;[cost_price] [varchar](50) NULL,&#xA;&#x9;[qty] [varchar](50) NULL,&#xA;&#x9;[line_amount] [varchar](50) NULL,&#xA;&#x9;[stock_on_hand] [varchar](50) NULL,&#xA;&#x9;[reorder_threshold] [varchar](50) NULL,&#xA;&#x9; constraint fk_storeID&#xA;            foreign key (storeID)&#xA;            references [stg_brightlearn_store].[dbo].[clean_store] (storeID) ,&#xA; constraint fk_productID&#xA;            foreign key (productID)&#xA;            references [stg_brightlearn_store].[dbo].[clean_product] (productID) ,&#xA; constraint fk_customerID&#xA;            foreign key (customerID)&#xA;            references [stg_brightlearn_store].[dbo].[clean_customers] (customerID) ,&#xA; constraint fk_supplierID&#xA;            foreign key (supplierID)&#xA;            references [stg_brightlearn_store].[dbo].[clean_supplier]  (supplierID) ,&#xA; constraint fk_paymentID&#xA;            foreign key (paymentID)&#xA;            references [stg_brightlearn_store].[dbo].[clean_payment](paymentID) ,&#xA; constraint fk_dateID&#xA;            foreign key (dateID)&#xA;            references [stg_brightlearn_store].[dbo].[clean_date] (dateID),&#xA;&#x9; [load_date] DATETIME DEFAULT GETDATE()&#xA;    );&#xA;&#xA;   &#xA;&#xA;    INSERT INTO   [stg_brightlearn_store].[dbo].[clean_fact_sales](&#xA;    storeID,&#xA;&#x9;productID,&#xA;&#x9;customerID,&#xA;&#x9;supplierID,&#xA;&#x9;paymentID,&#xA;&#x9;dateID,&#xA;&#x9;transaction_amount,&#xA;&#x9;transaction_discount,&#xA;&#x9;unit_price,&#xA;&#x9;cost_price,&#xA;&#x9;qty,&#xA;&#x9;line_amount,&#xA;&#x9;stock_on_hand,&#xA;&#x9;reorder_threshold  )&#xA;SELECT  &#xA;    stg.storeID,&#xA;&#x9;stg.productID,&#xA;&#x9;stg.customerID,&#xA;&#x9;stg.supplierID,&#xA;&#x9;stg.paymentID,&#xA;&#x9;stg.dateID,&#xA;&#x9;cast (stg.transaction_amount as decimal (18,0)) as transaction_amount ,&#xA;&#x9;cast (stg.transaction_discount as decimal (18,0)) as transaction_discount ,&#xA;&#x9;cast ( stg.unit_price as decimal (18,0)) as unit_price ,&#xA;&#x9;cast (stg.cost_price as decimal (18,0)) as cost_price ,&#xA;&#x9;cast (stg.qty as INT) as qty,&#xA;&#x9;cast (stg.line_amount as decimal (18,0)) as line_amount ,&#xA;&#x9;cast (stg.stock_on_hand as INT) as stock_on_hand,&#xA;&#x9;cast (stg.reorder_threshold as INT) as reorder_threshold&#xA;&#xA;    &#xA;FROM [stg_brightlearn_store].[dbo].[stg_fact_sales] stg&#xA;&#xA;--view data in table&#xA;select * &#xA;from  [stg_brightlearn_store].[dbo].[clean_fact_sales]&#xA;    end;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -48,7 +48,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{EE0DECC5-AD73-4505-87B4-309AF15DA89D}"
-          SQLTask:SqlStatementSource="create or alter  procedure [dbo].[sp_create_stg_fact_sales] as&#xA;&#xA;begin&#xA;&#xA;if object_id ('[stg_brightlearn_store].[dbo].[stg_fact_sales]') is not null&#xA;   &#xA;&#xA;    &#xA;&#xA;&#xA;    CREATE TABLE [stg_brightlearn_store].[dbo].[stg_fact_sales](&#xA;    [salesID] INT IDENTITY(1,1) PRIMARY KEY,&#xA;&#x9;[storeID] INT ,&#xA;&#x9;[productID] INT,&#xA;&#x9;[customerID] INT,&#xA;&#x9;[supplierID] INT,&#xA;&#x9;[paymentID] INT,&#xA;&#x9;[dateID] INT,&#xA;    [transaction_amount] [varchar](50) NULL,&#xA;&#x9;[transaction_discount] [varchar](50) NULL,&#xA;&#x9;[unit_price] [varchar](50) NULL,&#xA;&#x9;[cost_price] [varchar](50) NULL,&#xA;&#x9;[qty] [varchar](50) NULL,&#xA;&#x9;[line_amount] [varchar](50) NULL,&#xA;&#x9;[stock_on_hand] [varchar](50) NULL,&#xA;&#x9;[reorder_threshold] [varchar](50) NULL,&#xA;&#x9;[load_date] DATETIME DEFAULT GETDATE()&#xA;    );&#xA;&#xA;&#xA;   &#xA;&#xA;    INSERT INTO [stg_brightlearn_store].[dbo].[stg_fact_sales](&#xA;    &#xA;&#x9;transaction_amount,&#xA;&#x9;transaction_discount,&#xA;&#x9;unit_price,&#xA;&#x9;cost_price,&#xA;&#x9;qty,&#xA;&#x9;line_amount,&#xA;&#x9;stock_on_hand,&#xA;&#x9;reorder_threshold  )&#xA;SELECT DISTINCT&#xA;&#x9;transaction_amount,&#xA;&#x9;transaction_discount,&#xA;&#x9;unit_price,&#xA;&#x9;cost_price,&#xA;&#x9;qty,&#xA;&#x9;line_amount,&#xA;&#x9;stock_on_hand,&#xA;&#x9;reorder_threshold&#xA;    &#xA;FROM [stg_brightlearn_store].[dbo].[raw_data]&#xA;&#xA;--view data in table&#xA;select * &#xA;from [stg_brightlearn_store].[dbo].[stg_fact_sales]&#xA;&#xA;&#xA;&#xA;    end;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="create or alter  procedure [dbo].[sp_create_stg_fact_sales] as&#xA;&#xA;begin&#xA;&#xA;if object_id ('[stg_brightlearn_store].[dbo].[stg_fact_sales]') is not null&#xA;   &#xA;&#xA;    &#xA;&#xA;&#xA;    CREATE TABLE [stg_brightlearn_store].[dbo].[stg_fact_sales](&#xA;    [salesID] INT IDENTITY(1,1) PRIMARY KEY,&#xA;&#x9;[storeID] INT ,&#xA;&#x9;[productID] INT,&#xA;&#x9;[customerID] INT,&#xA;&#x9;[supplierID] INT,&#xA;&#x9;[paymentID] INT,&#xA;&#x9;[dateID] INT,&#xA;    [transaction_amount] [varchar](50) NULL,&#xA;&#x9;[transaction_discount] [varchar](50) NULL,&#xA;&#x9;[unit_price] [varchar](50) NULL,&#xA;&#x9;[cost_price] [varchar](50) NULL,&#xA;&#x9;[qty] [varchar](50) NULL,&#xA;&#x9;[line_amount] [varchar](50) NULL,&#xA;&#x9;[stock_on_hand] [varchar](50) NULL,&#xA;&#x9;[reorder_threshold] [varchar](50) NULL,&#xA;&#x9; constraint fk_storeID&#xA;            foreign key (storeID)&#xA;            references [stg_brightlearn_store].[dbo].[stg_store] (storeID) ,&#xA; constraint fk_productID&#xA;            foreign key (productID)&#xA;            references [stg_brightlearn_store].[dbo].[stg_product] (productID) ,&#xA; constraint fk_customerID&#xA;            foreign key (customerID)&#xA;            references [stg_brightlearn_store].[dbo].[stg_customers] (customerID) ,&#xA; constraint fk_supplierID&#xA;            foreign key (supplierID)&#xA;            references [stg_brightlearn_store].[dbo].[stg_supplier]  (supplierID) ,&#xA; constraint fk_paymentID&#xA;            foreign key (paymentID)&#xA;            references [stg_brightlearn_store].[dbo].[stg_payment](paymentID) ,&#xA; constraint fk_dateID&#xA;            foreign key (dateID)&#xA;            references [stg_brightlearn_store].[dbo].[stg_date] (dateID),&#xA; [load_date] DATETIME DEFAULT GETDATE()&#xA;&#xA;    );&#xA;&#xA;&#xA;   &#xA;&#xA;    INSERT INTO [stg_brightlearn_store].[dbo].[stg_fact_sales](&#xA;    storeID,&#xA;    productID,&#xA;    customerID,&#xA;    supplierID,&#xA;    paymentID,&#xA;    dateID,&#xA;&#x9;transaction_amount,&#xA;&#x9;transaction_discount,&#xA;&#x9;unit_price,&#xA;&#x9;cost_price,&#xA;&#x9;qty,&#xA;&#x9;line_amount,&#xA;&#x9;stock_on_hand,&#xA;&#x9;reorder_threshold &#xA;&#x9;)&#xA;&#xA;&#x9;SELECT DISTINCT&#xA;    sto.storeID,&#xA;    pro.productID,&#xA;    cust.customerID,&#xA;    sup.supplierID,&#xA;    pay.paymentID,&#xA;    d.dateID,&#xA;&#x9;r.transaction_amount,&#xA;&#x9;r.transaction_discount,&#xA;&#x9;r.unit_price,&#xA;&#x9;r.cost_price,&#xA;&#x9;r.qty,&#xA;&#x9;r.line_amount,&#xA;&#x9;r.stock_on_hand,&#xA;&#x9;r.reorder_threshold&#xA;   &#xA;FROM [stg_brightlearn_store].[dbo].[raw_data] AS r&#xA;INNER JOIN [stg_brightlearn_store].[dbo].[stg_store] AS sto&#xA;    ON sto.store_name = r.store_name&#xA;   AND sto.store_city = r.store_city&#xA;   AND sto.store_province = r.store_province&#xA;   AND sto.store_region = r.store_region&#xA;   AND sto.store_manager = r.store_manager&#xA;INNER JOIN [stg_brightlearn_store].[dbo].[stg_product] AS pro&#xA;    ON pro.product_name = r.product_name&#xA;   AND pro.category = r.category&#xA;   AND pro.sub_category = r.sub_category&#xA;   AND pro.sku = r.sku&#xA;INNER JOIN [stg_brightlearn_store].[dbo].[stg_customers] AS cust&#xA;    ON cust.customer_first_name = r.customer_first_name&#xA;   AND cust.customer_last_name = r.customer_last_name&#xA;   AND cust.customer_email = r.customer_email&#xA;   AND cust.customer_city = r.customer_city&#xA;   AND cust.customer_province = r.customer_province&#xA;   AND cust.customer_loyalty_tier = r.customer_loyalty_tier&#xA;   AND cust.customer_since = r.customer_since&#xA;INNER JOIN [stg_brightlearn_store].[dbo].[stg_supplier] AS sup&#xA;    ON sup.supplier = r.supplier&#xA;INNER JOIN [stg_brightlearn_store].[dbo].[stg_payment] AS pay&#xA;    ON pay.payment_method = r.payment_method&#xA;INNER JOIN [stg_brightlearn_store].[dbo].[stg_dim_date] AS d&#xA;    ON d.transaction_date = r.transaction_date&#xA;    &#xA;&#xA;&#xA;--view data in table&#xA;select * &#xA;from [stg_brightlearn_store].[dbo].[stg_fact_sales]&#xA;&#xA;&#xA;&#xA;    end;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -190,6 +190,42 @@
                       cachedName="reorder_threshold"
                       externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[reorder_threshold]"
                       lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[reorder_threshold]" />
+                    <inputColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].Columns[storeID]"
+                      cachedDataType="i4"
+                      cachedName="storeID"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[storeID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[storeID]" />
+                    <inputColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].Columns[productID]"
+                      cachedDataType="i4"
+                      cachedName="productID"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[productID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[productID]" />
+                    <inputColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].Columns[customerID]"
+                      cachedDataType="i4"
+                      cachedName="customerID"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[customerID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[customerID]" />
+                    <inputColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].Columns[supplierID]"
+                      cachedDataType="i4"
+                      cachedName="supplierID"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[supplierID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[supplierID]" />
+                    <inputColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].Columns[paymentID]"
+                      cachedDataType="i4"
+                      cachedName="paymentID"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[paymentID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[paymentID]" />
+                    <inputColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].Columns[dateID]"
+                      cachedDataType="i4"
+                      cachedName="dateID"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[dateID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[dateID]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -235,10 +271,6 @@
                       dataType="i4"
                       name="reorder_threshold" />
                     <externalMetadataColumn
-                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
-                      dataType="dbTimeStamp"
-                      name="load_date" />
-                    <externalMetadataColumn
                       refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[storeID]"
                       dataType="i4"
                       name="storeID" />
@@ -262,6 +294,10 @@
                       refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[dateID]"
                       dataType="i4"
                       name="dateID" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\clean_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
+                      dataType="dbTimeStamp"
+                      name="load_date" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -315,18 +351,24 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
-	cast (transaction_amount as decimal (18,0)) as transaction_amount ,
-	cast (transaction_discount as decimal (18,0)) as transaction_discount ,
-	cast ( unit_price as decimal (18,0)) as unit_price ,
-	cast (cost_price as decimal (18,0)) as cost_price ,
-	cast (qty as INT) as qty,
-	cast (line_amount as decimal (18,0)) as line_amount ,
-	cast (stock_on_hand as INT) as stock_on_hand,
-	cast (reorder_threshold as INT) as reorder_threshold
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  
+    stg.storeID,
+	stg.productID,
+	stg.customerID,
+	stg.supplierID,
+	stg.paymentID,
+	stg.dateID,
+	cast (stg.transaction_amount as decimal (18,0)) as transaction_amount ,
+	cast (stg.transaction_discount as decimal (18,0)) as transaction_discount ,
+	cast ( stg.unit_price as decimal (18,0)) as unit_price ,
+	cast (stg.cost_price as decimal (18,0)) as cost_price ,
+	cast (stg.qty as INT) as qty,
+	cast (stg.line_amount as decimal (18,0)) as line_amount ,
+	cast (stg.stock_on_hand as INT) as stock_on_hand,
+	cast (stg.reorder_threshold as INT) as reorder_threshold
 
     
-FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]</property>
+FROM [stg_brightlearn_store].[dbo].[stg_fact_sales] stg</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -439,6 +481,60 @@ FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]</property>
                       lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[reorder_threshold]"
                       name="reorder_threshold"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[storeID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[storeID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[storeID]"
+                      name="storeID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[productID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[productID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[productID]"
+                      name="productID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[customerID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[customerID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[customerID]"
+                      name="customerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[supplierID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[supplierID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[supplierID]"
+                      name="supplierID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[paymentID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[paymentID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[paymentID]"
+                      name="paymentID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[dateID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[dateID]"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].Columns[dateID]"
+                      name="dateID"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -479,6 +575,30 @@ FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]</property>
                       refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[reorder_threshold]"
                       dataType="i4"
                       name="reorder_threshold" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[storeID]"
+                      dataType="i4"
+                      name="storeID" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[productID]"
+                      dataType="i4"
+                      name="productID" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[customerID]"
+                      dataType="i4"
+                      name="customerID" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[supplierID]"
+                      dataType="i4"
+                      name="supplierID" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[paymentID]"
+                      dataType="i4"
+                      name="paymentID" />
+                    <externalMetadataColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Output].ExternalColumns[dateID]"
+                      dataType="i4"
+                      name="dateID" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -486,6 +606,36 @@ FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]</property>
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[storeID]"
+                      dataType="i4"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[storeID]"
+                      name="storeID" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[productID]"
+                      dataType="i4"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[productID]"
+                      name="productID" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[customerID]"
+                      dataType="i4"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[customerID]"
+                      name="customerID" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[supplierID]"
+                      dataType="i4"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[supplierID]"
+                      name="supplierID" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[paymentID]"
+                      dataType="i4"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[paymentID]"
+                      name="paymentID" />
+                    <outputColumn
+                      refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[dateID]"
+                      dataType="i4"
+                      lineageId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[dateID]"
+                      name="dateID" />
                     <outputColumn
                       refId="Package\load_clean_fact_sales\stg_fact_sales.Outputs[OLE DB Source Error Output].Columns[transaction_amount]"
                       dataType="numeric"
@@ -599,16 +749,47 @@ FROM [stg_brightlearn_store].[dbo].[stg_fact_sales]</property>
                   description="The SQL command to be executed."
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
-	transaction_amount,
-	transaction_discount,
-	unit_price,
-	cost_price,
-	qty,
-	line_amount,
-	stock_on_hand,
-	reorder_threshold
-    
-FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
+    sto.storeID,
+    pro.productID,
+    cust.customerID,
+    sup.supplierID,
+    pay.paymentID,
+    d.dateID,
+	r.transaction_amount,
+	r.transaction_discount,
+	r.unit_price,
+	r.cost_price,
+	r.qty,
+	r.line_amount,
+	r.stock_on_hand,
+	r.reorder_threshold
+   
+FROM [stg_brightlearn_store].[dbo].[raw_data] AS r
+INNER JOIN [stg_brightlearn_store].[dbo].[stg_store] AS sto
+    ON sto.store_name = r.store_name
+   AND sto.store_city = r.store_city
+   AND sto.store_province = r.store_province
+   AND sto.store_region = r.store_region
+   AND sto.store_manager = r.store_manager
+INNER JOIN [stg_brightlearn_store].[dbo].[stg_product] AS pro
+    ON pro.product_name = r.product_name
+   AND pro.category = r.category
+   AND pro.sub_category = r.sub_category
+   AND pro.sku = r.sku
+INNER JOIN [stg_brightlearn_store].[dbo].[stg_customers] AS cust
+    ON cust.customer_first_name = r.customer_first_name
+   AND cust.customer_last_name = r.customer_last_name
+   AND cust.customer_email = r.customer_email
+   AND cust.customer_city = r.customer_city
+   AND cust.customer_province = r.customer_province
+   AND cust.customer_loyalty_tier = r.customer_loyalty_tier
+   AND cust.customer_since = r.customer_since
+INNER JOIN [stg_brightlearn_store].[dbo].[stg_supplier] AS sup
+    ON sup.supplier = r.supplier
+INNER JOIN [stg_brightlearn_store].[dbo].[stg_payment] AS pay
+    ON pay.payment_method = r.payment_method
+INNER JOIN [stg_brightlearn_store].[dbo].[stg_date] AS d
+    ON d.transaction_date = r.transaction_date</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -732,6 +913,60 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
                       lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[reorder_threshold]"
                       name="reorder_threshold"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[storeID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[storeID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[storeID]"
+                      name="storeID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[productID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[productID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[productID]"
+                      name="productID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[customerID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[customerID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[customerID]"
+                      name="customerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[supplierID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[supplierID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[supplierID]"
+                      name="supplierID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[paymentID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[paymentID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[paymentID]"
+                      name="paymentID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[dateID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[dateID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[dateID]"
+                      name="dateID"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -783,6 +1018,30 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
                       dataType="str"
                       length="50"
                       name="reorder_threshold" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[storeID]"
+                      dataType="i4"
+                      name="storeID" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[productID]"
+                      dataType="i4"
+                      name="productID" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[customerID]"
+                      dataType="i4"
+                      name="customerID" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[supplierID]"
+                      dataType="i4"
+                      name="supplierID" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[paymentID]"
+                      dataType="i4"
+                      name="paymentID" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].ExternalColumns[dateID]"
+                      dataType="i4"
+                      name="dateID" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -790,6 +1049,36 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[storeID]"
+                      dataType="i4"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[storeID]"
+                      name="storeID" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[productID]"
+                      dataType="i4"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[productID]"
+                      name="productID" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[customerID]"
+                      dataType="i4"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[customerID]"
+                      name="customerID" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[supplierID]"
+                      dataType="i4"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[supplierID]"
+                      name="supplierID" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[paymentID]"
+                      dataType="i4"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[paymentID]"
+                      name="paymentID" />
+                    <outputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[dateID]"
+                      dataType="i4"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[dateID]"
+                      name="dateID" />
                     <outputColumn
                       refId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Error Output].Columns[transaction_amount]"
                       codePage="1252"
@@ -999,6 +1288,42 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
                       cachedName="reorder_threshold"
                       externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[reorder_threshold]"
                       lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[reorder_threshold]" />
+                    <inputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].Columns[storeID]"
+                      cachedDataType="i4"
+                      cachedName="storeID"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[storeID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[storeID]" />
+                    <inputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].Columns[productID]"
+                      cachedDataType="i4"
+                      cachedName="productID"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[productID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[productID]" />
+                    <inputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].Columns[customerID]"
+                      cachedDataType="i4"
+                      cachedName="customerID"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[customerID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[customerID]" />
+                    <inputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].Columns[supplierID]"
+                      cachedDataType="i4"
+                      cachedName="supplierID"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[supplierID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[supplierID]" />
+                    <inputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].Columns[paymentID]"
+                      cachedDataType="i4"
+                      cachedName="paymentID"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[paymentID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[paymentID]" />
+                    <inputColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].Columns[dateID]"
+                      cachedDataType="i4"
+                      cachedName="dateID"
+                      externalMetadataColumnId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[dateID]"
+                      lineageId="Package\raw_data_to_stg_fact_sales\raw_data.Outputs[OLE DB Source Output].Columns[dateID]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1055,10 +1380,6 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
                       length="50"
                       name="reorder_threshold" />
                     <externalMetadataColumn
-                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
-                      dataType="dbTimeStamp"
-                      name="load_date" />
-                    <externalMetadataColumn
                       refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[storeID]"
                       dataType="i4"
                       name="storeID" />
@@ -1082,6 +1403,10 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
                       refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[dateID]"
                       dataType="i4"
                       name="dateID" />
+                    <externalMetadataColumn
+                      refId="Package\raw_data_to_stg_fact_sales\stg_fact_sales.Inputs[OLE DB Destination Input].ExternalColumns[load_date]"
+                      dataType="dbTimeStamp"
+                      name="load_date" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1125,7 +1450,7 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
       DTS:refId="Package\truncate_clean_fact"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{63E2D925-CBA7-4979-9DFF-7B11CE0C2BF2}"
+      DTS:DTSID="{886C6E32-1CA0-4153-87AB-4CB0578E3060}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="truncate_clean_fact"
@@ -1176,27 +1501,27 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
       DTS:CreationName=""
-      DTS:DTSID="{7D827D59-4D1B-4A5D-9B25-6D19D3BB09B4}"
-      DTS:From="Package\raw_data_to_stg_fact_sales"
+      DTS:DTSID="{E639311C-4208-485E-84FD-60090367741F}"
+      DTS:From="Package\create_clean_fact"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 2"
-      DTS:To="Package\truncate_clean_fact" />
+      DTS:To="Package\load_clean_fact_sales" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
       DTS:CreationName=""
-      DTS:DTSID="{C44F6E62-FAE3-4AC9-82FC-8C745A41BE15}"
-      DTS:From="Package\truncate_clean_fact"
+      DTS:DTSID="{610FB5D4-6D35-40E7-9AB6-05346C2B1B71}"
+      DTS:From="Package\raw_data_to_stg_fact_sales"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 3"
-      DTS:To="Package\create_clean_fact" />
+      DTS:To="Package\truncate_clean_fact" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
       DTS:CreationName=""
-      DTS:DTSID="{92502BC4-4508-4B4B-B1EA-D946F84578F2}"
-      DTS:From="Package\create_clean_fact"
+      DTS:DTSID="{EFFE289D-D30C-42B5-961A-61E7F4676AD8}"
+      DTS:From="Package\truncate_clean_fact"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 4"
-      DTS:To="Package\load_clean_fact_sales" />
+      DTS:To="Package\create_clean_fact" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -1213,30 +1538,30 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
         <NodeLayout
           Size="160.8,41.6"
           Id="Package\create_clean_fact"
-          TopLeft="554.666644857163,221.366666208638" />
+          TopLeft="704.666636661525,166.43333328512" />
         <NodeLayout
           Size="160,41.6"
           Id="Package\create_fact_sales"
-          TopLeft="117.999995492399,142.966665919357" />
+          TopLeft="117.999995492399,167.766665774716" />
         <NodeLayout
           Size="181.6,41.6"
           Id="Package\load_clean_fact_sales"
-          TopLeft="562.166641169125,300.033331911034" />
+          TopLeft="562.166641169125,324.833331766393" />
         <NodeLayout
           Size="208,41.6"
           Id="Package\raw_data_to_stg_fact_sales"
-          TopLeft="214.666655238304,238.633331712153" />
+          TopLeft="214.666655238304,263.433331567512" />
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\truncate_clean_fact"
-          TopLeft="492.999979920687,109.033333447841" />
+          TopLeft="522.166638437246,45.0526879249487" />
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\truncate_fact_sales"
-          TopLeft="0.500003551443655,28.2333335924808" />
+          TopLeft="0.500003551443655,53.0333334478402" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="84.9000035514437,69.8333335924808">
+          TopLeft="84.9000035514437,94.6333334478402">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1270,7 +1595,7 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="197.999995492399,184.566665919357">
+          TopLeft="197.999995492399,209.366665774716">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1304,30 +1629,30 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="351.999988571637,238.633331712153">
+          TopLeft="785.066636661525,208.03333328512">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="225.39999134905,-87.9999982643122"
+              EndConnector="-132.0999954924,116.799998481274"
               Start="0,0"
-              End="225.39999134905,-80.4999982643122">
+              End="-132.0999954924,109.299998481274">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-31.6030527328897" />
+                    End="0,54.3999992406368" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-31.6030527328897"
-                    Point2="0,-35.6030527328897"
-                    Point3="4,-35.6030527328897" />
+                    Point1="0,54.3999992406368"
+                    Point2="0,58.3999992406368"
+                    Point3="-4,58.3999992406368" />
                   <mssgle:LineSegment
-                    End="221.39999134905,-35.6030527328897" />
+                    End="-128.0999954924,58.3999992406368" />
                   <mssgle:CubicBezierSegment
-                    Point1="221.39999134905,-35.6030527328897"
-                    Point2="225.39999134905,-35.6030527328897"
-                    Point3="225.39999134905,-39.6030527328897" />
+                    Point1="-128.0999954924,58.3999992406368"
+                    Point2="-132.0999954924,58.3999992406368"
+                    Point3="-132.0999954924,62.3999992406368" />
                   <mssgle:LineSegment
-                    End="225.39999134905,-80.4999982643122" />
+                    End="-132.0999954924,109.299998481274" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1338,30 +1663,30 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="604.199979920687,150.633333447841">
+          TopLeft="351.999988571637,263.433331567512">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="30.8666649364757,70.7333327607971"
+              EndConnector="254.566649865609,-176.780643642564"
               Start="0,0"
-              End="30.8666649364757,63.2333327607971">
+              End="254.566649865609,-169.280643642564">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.6918307536754" />
+                    End="0,-67.5219397943197" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,24.6918307536754"
-                    Point2="0,28.6918307536754"
-                    Point3="4,28.6918307536754" />
+                    Point1="0,-67.5219397943197"
+                    Point2="0,-71.5219397943197"
+                    Point3="4,-71.5219397943197" />
                   <mssgle:LineSegment
-                    End="26.8666649364757,28.6918307536754" />
+                    End="250.566649865609,-71.5219397943197" />
                   <mssgle:CubicBezierSegment
-                    Point1="26.8666649364757,28.6918307536754"
-                    Point2="30.8666649364757,28.6918307536754"
-                    Point3="30.8666649364757,32.6918307536754" />
+                    Point1="250.566649865609,-71.5219397943197"
+                    Point2="254.566649865609,-71.5219397943197"
+                    Point3="254.566649865609,-75.5219397943197" />
                   <mssgle:LineSegment
-                    End="30.8666649364757,63.2333327607971" />
+                    End="254.566649865609,-169.280643642564" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1372,30 +1697,30 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="635.066644857163,262.966666208638">
+          TopLeft="633.366638437246,86.6526879249487">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="17.8999963119625,37.0666657023961"
+              EndConnector="151.699998224279,79.7806453601711"
               Start="0,0"
-              End="17.8999963119625,29.5666657023961">
+              End="151.699998224279,72.2806453601711">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.5333328511981" />
+                    End="0,28.3617265686328" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,14.5333328511981"
-                    Point2="0,18.5333328511981"
-                    Point3="4,18.5333328511981" />
+                    Point1="0,28.3617265686328"
+                    Point2="0,32.3617265686328"
+                    Point3="4,32.3617265686328" />
                   <mssgle:LineSegment
-                    End="13.8999963119625,18.5333328511981" />
+                    End="147.699998224279,32.3617265686328" />
                   <mssgle:CubicBezierSegment
-                    Point1="13.8999963119625,18.5333328511981"
-                    Point2="17.8999963119625,18.5333328511981"
-                    Point3="17.8999963119625,22.5333328511981" />
+                    Point1="147.699998224279,32.3617265686328"
+                    Point2="151.699998224279,32.3617265686328"
+                    Point3="151.699998224279,36.3617265686328" />
                   <mssgle:LineSegment
-                    End="17.8999963119625,29.5666657023961" />
+                    End="151.699998224279,72.2806453601711" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1411,49 +1736,47 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
     design-time-name="Package\load_clean_fact_sales">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="156,41.6"
           Id="Package\load_clean_fact_sales\clean_fact_sales"
-          TopLeft="281.499996334314,127.499998629093" />
+          TopLeft="279.499995917082,150.499997839332" />
         <NodeLayout
           Size="144.8,41.6"
           Id="Package\load_clean_fact_sales\stg_fact_sales"
-          TopLeft="5.5,5.5" />
+          TopLeft="5.5,6.49999998509885" />
         <EdgeLayout
           Id="Package\load_clean_fact_sales.Paths[OLE DB Source Output]"
-          TopLeft="77.9,47.1">
+          TopLeft="77.9,48.0999999850988">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="281.599996334314,80.3999986290931"
+              EndConnector="279.599995917082,102.399997854233"
               Start="0,0"
-              End="281.599996334314,72.8999986290931">
+              End="279.599995917082,94.8999978542328">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.1999993145466" />
+                    End="0,47.1999989271164" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,36.1999993145466"
-                    Point2="0,40.1999993145466"
-                    Point3="4,40.1999993145466" />
+                    Point1="0,47.1999989271164"
+                    Point2="0,51.1999989271164"
+                    Point3="4,51.1999989271164" />
                   <mssgle:LineSegment
-                    End="277.599996334314,40.1999993145466" />
+                    End="275.599995917082,51.1999989271164" />
                   <mssgle:CubicBezierSegment
-                    Point1="277.599996334314,40.1999993145466"
-                    Point2="281.599996334314,40.1999993145466"
-                    Point3="281.599996334314,44.1999993145466" />
+                    Point1="275.599995917082,51.1999989271164"
+                    Point2="279.599995917082,51.1999989271164"
+                    Point3="279.599995917082,55.1999989271164" />
                   <mssgle:LineSegment
-                    End="281.599996334314,72.8999986290931" />
+                    End="279.599995917082,94.8999978542328" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1484,11 +1807,11 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
     design-time-name="Package\raw_data_to_stg_fact_sales">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="144.8,41.6"
           Id="Package\raw_data_to_stg_fact_sales\stg_fact_sales"
-          TopLeft="127.999994946023,141.233332598077" />
+          TopLeft="157.166658379966,106.033332634237" />
         <NodeLayout
           Size="120.8,41.6"
           Id="Package\raw_data_to_stg_fact_sales\raw_data"
@@ -1499,34 +1822,32 @@ FROM [stg_brightlearn_store].[dbo].[raw_data]</property>
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="134.499994946023,94.133332598077"
+              EndConnector="163.666658379966,58.9333326342371"
               Start="0,0"
-              End="134.499994946023,86.633332598077">
+              End="163.666658379966,51.4333326342371">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,43.0666662990385" />
+                    End="0,25.4666663171186" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,43.0666662990385"
-                    Point2="0,47.0666662990385"
-                    Point3="4,47.0666662990385" />
+                    Point1="0,25.4666663171186"
+                    Point2="0,29.4666663171186"
+                    Point3="4,29.4666663171186" />
                   <mssgle:LineSegment
-                    End="130.499994946023,47.0666662990385" />
+                    End="159.666658379966,29.4666663171186" />
                   <mssgle:CubicBezierSegment
-                    Point1="130.499994946023,47.0666662990385"
-                    Point2="134.499994946023,47.0666662990385"
-                    Point3="134.499994946023,51.0666662990385" />
+                    Point1="159.666658379966,29.4666663171186"
+                    Point2="163.666658379966,29.4666663171186"
+                    Point3="163.666658379966,33.4666663171186" />
                   <mssgle:LineSegment
-                    End="134.499994946023,86.633332598077" />
+                    End="163.666658379966,51.4333326342371" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

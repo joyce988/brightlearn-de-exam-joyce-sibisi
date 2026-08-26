@@ -2,7 +2,7 @@
 <BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProjectInfo>
     <Name>brightlearn</Name>
-    <LastWriteTime>2026-07-15T23:53:40.1578073Z</LastWriteTime>
+    <LastWriteTime>2026-07-28T16:16:15.6609062Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
@@ -13,17 +13,17 @@
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.1stg_to_dwh_dim_store.dtsx</Name>
-      <LastWriteTime>2026-07-16T20:31:56.5620766Z</LastWriteTime>
+      <LastWriteTime>2026-07-28T14:35:09.4426503Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>1.1dim_store.dtsx</Name>
-      <LastWriteTime>2026-07-14T11:39:08.7965856Z</LastWriteTime>
+      <LastWriteTime>2026-07-29T14:34:07.7422779Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>1.2dim_date.dtsx</Name>
-      <LastWriteTime>2026-07-17T04:58:19.119199Z</LastWriteTime>
+      <LastWriteTime>2026-07-29T14:34:07.6798872Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
@@ -32,53 +32,58 @@
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
-      <Name>1.4dim_customer.dtsx</Name>
-      <LastWriteTime>2026-07-14T17:42:19.3342807Z</LastWriteTime>
-      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
-    </ProjectBuildItemInfo>
-    <ProjectBuildItemInfo>
       <Name>1.5dim_supplier.dtsx</Name>
-      <LastWriteTime>2026-07-14T11:20:00.7385175Z</LastWriteTime>
+      <LastWriteTime>2026-07-29T14:41:57.8510306Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>1.6dim_payment.dtsx</Name>
-      <LastWriteTime>2026-07-14T14:16:26.4460249Z</LastWriteTime>
+      <LastWriteTime>2026-07-29T14:41:57.8319607Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.2stg_to_dwh_dim_date.dtsx</Name>
-      <LastWriteTime>2026-07-14T14:47:32.2513436Z</LastWriteTime>
+      <LastWriteTime>2026-07-28T14:35:09.4253814Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.3stg_to_dwh_dim_product.dtsx</Name>
-      <LastWriteTime>2026-07-14T14:44:46.8960979Z</LastWriteTime>
+      <LastWriteTime>2026-07-28T14:38:11.032151Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.4stg_to_dwh_dim_customer.dtsx</Name>
-      <LastWriteTime>2026-07-14T14:41:48.119813Z</LastWriteTime>
+      <LastWriteTime>2026-07-28T16:25:52.1991091Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.5stg_to_dwh_dim_supplier.dtsx</Name>
-      <LastWriteTime>2026-07-14T14:30:24.4434068Z</LastWriteTime>
+      <LastWriteTime>2026-07-28T14:46:12.6083306Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.6stg_to_dwh_dim_payment.dtsx</Name>
-      <LastWriteTime>2026-07-14T14:27:09.9549427Z</LastWriteTime>
+      <LastWriteTime>2026-07-28T14:44:13.6306272Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>1.7fact_sales.dtsx</Name>
-      <LastWriteTime>2026-07-19T22:36:13.9041988Z</LastWriteTime>
+      <LastWriteTime>2026-07-29T14:41:57.7757411Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>2.7stg_to_dwh_fact.dtsx</Name>
-      <LastWriteTime>2026-07-20T08:53:52.7371589Z</LastWriteTime>
+      <LastWriteTime>2026-07-29T14:24:28.4873719Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>3.0Master.dtsx</Name>
+      <LastWriteTime>2026-07-28T16:26:34.8140309Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>1.4dim_customers.dtsx</Name>
+      <LastWriteTime>2026-07-29T14:37:18.6805582Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
   </LastBuildInfos>
